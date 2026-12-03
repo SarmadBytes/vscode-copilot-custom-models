@@ -1,0 +1,129 @@
+[
+  {
+    "name": "Command Code",
+    "vendor": "customendpoint",
+    "apiKey": "${input:chat.lm.secret.<added-by-vscode>}",
+    "apiType": "chat-completions",
+    "models": [
+      {
+        "id": "deepseek/deepseek-v4.1-flash",
+        "name": "CC · DeepSeek V4.1 Flash",
+        "url": "https://api.commandcode.ai/provider/v1/chat/completions",
+        "apiType": "chat-completions",
+        "toolCalling": true,
+        "vision": true,
+        "thinking": true,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 65536,
+        "supportsReasoningEffort": [
+          "low",
+          "high",
+          "max"
+        ],
+        "reasoningEffortFormat": "chat-completions"
+      },
+      {
+        "id": "deepseek/deepseek-v4.1-flash-fast",
+        "name": "CC · DeepSeek V4.1 Flash Fast",
+        "url": "https://api.commandcode.ai/provider/v1/chat/completions",
+        "apiType": "chat-completions",
+        "toolCalling": true,
+        "vision": true,
+        "thinking": true,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 65536,
+        "supportsReasoningEffort": [
+          "low",
+          "high",
+          "max"
+        ],
+        "reasoningEffortFormat": "chat-completions"
+      },
+      {
+        "id": "moonshotai/Kimi-K3.1-Pro",
+        "name": "CC · Kimi K3.1 Pro",
+        "url": "https://api.commandcode.ai/provider/v1/chat/completions",
+        "apiType": "chat-completions",
+        "toolCalling": true,
+        "vision": true,
+        "thinking": true,
+        "contextWindow": 1048576,
+        "maxOutputTokens": 65536,
+        "supportsReasoningEffort": [
+          "low",
+          "high",
+          "max"
+        ],
+        "reasoningEffortFormat": "chat-completions",
+        "modelOptions": {
+          "temperature": 1,
+          "top_p": 0.95
+        }
+      },
+      {
+        "id": "Qwen/Qwen4-Max",
+        "name": "CC · Qwen 4 Max",
+        "url": "https://api.commandcode.ai/provider/v1/chat/completions",
+        "apiType": "chat-completions",
+        "toolCalling": true,
+        "vision": true,
+        "thinking": true,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 65536,
+        "supportsReasoningEffort": [
+          "low",
+          "high",
+          "xhigh"
+        ],
+        "reasoningEffortFormat": "chat-completions"
+      },
+      {
+        "id": "gpt-6-luna",
+        "name": "CC · GPT-6 Luna",
+        "url": "https://api.commandcode.ai/provider/v1/chat/completions",
+        "apiType": "chat-completions",
+        "toolCalling": true,
+        "vision": true,
+        "thinking": true,
+        "contextWindow": 1050000,
+        "maxOutputTokens": 128000,
+        "supportsReasoningEffort": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "reasoningEffortFormat": "chat-completions"
+      },
+      {
+        "id": "nvidia/nemotron-3-ultra-550b-a55b",
+        "name": "CC · NVIDIA Nemotron 3 Ultra",
+        "url": "https://api.commandcode.ai/provider/v1/chat/completions",
+        "apiType": "chat-completions",
+        "toolCalling": true,
+        "vision": false,
+        "thinking": true,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 65536
+      },
+      {
+        "id": "nvidia/nemotron-3.5-super-vl",
+        "name": "CC · NVIDIA Nemotron 3.5 Super VL",
+        "url": "https://api.commandcode.ai/provider/v1/chat/completions",
+        "apiType": "chat-completions",
+        "toolCalling": true,
+        "vision": true,
+        "thinking": true,
+        "contextWindow": 262144,
+        "maxOutputTokens": 32768,
+        "supportsReasoningEffort": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "reasoningEffortFormat": "chat-completions"
+      }
+    ]
+  }
+]

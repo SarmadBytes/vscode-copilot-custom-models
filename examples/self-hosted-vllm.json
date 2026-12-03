@@ -1,0 +1,21 @@
+[
+  {
+    "name": "My vLLM",
+    "vendor": "customendpoint",
+    "apiKey": "${input:chat.lm.secret.<added-by-vscode>}",
+    "apiType": "chat-completions",
+    "models": [
+      {
+        "id": "<served-model-name>",
+        "name": "My model (vLLM)",
+        "url": "http://localhost:8000/v1/chat/completions",
+        "apiType": "chat-completions",
+        "toolCalling": false,
+        "vision": false,
+        "thinking": false,
+        "contextWindow": 32768,
+        "maxOutputTokens": 8192
+      }
+    ]
+  }
+]

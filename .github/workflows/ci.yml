@@ -1,0 +1,39 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Example configs are valid and complete
+        run: |
+          python3 - <<'PY'
+          import json, glob, sys
+          need = {"id", "name", "url", "apiType"}
+          bad = 0
+          for f in sorted(glob.glob("examples/*.json")):
+              groups = json.load(open(f, encoding="utf-8"))
+              for g in groups:
+                  assert g.get("vendor") == "customendpoint", f
+                  assert g.get("apiKey", "").startswith("${input:chat.lm.secret."), f + ": apiKey must be a secret reference"
+                  assert "settings" not in g or "models" not in g["settings"], f + ": models must be at group top level"
+                  for m in g["models"]:
+                      miss = need - m.keys()
+                      if miss or not m["url"].endswith("/chat/completions"):
+                          print(f, m.get("id"), "missing:", miss or "url must end with /chat/completions"); bad += 1
+              print("OK", f)
+          sys.exit(1 if bad else 0)
+          PY
+      - name: Bash script syntax
+        run: bash -n scripts/test-endpoint.sh && echo "bash OK"
+      - name: PowerShell script parses
+        shell: pwsh
+        run: |
+          $e = $null; $k = $null
+          [void][System.Management.Automation.Language.Parser]::ParseFile("$PWD/scripts/Test-Endpoint.ps1", [ref]$k, [ref]$e)
+          if ($e.Count) { $e | ForEach-Object { Write-Host $_.Message }; exit 1 }
+          Write-Host "PowerShell parse OK"
+      - name: No real keys committed
+        run: |
+          if grep -rEn "(sk-[A-Za-z0-9]{20,}|Bearer [A-Za-z0-9_\-]{20,})" --exclude-dir=.git .; then echo "Possible key found"; exit 1; fi
+          echo "no keys"
